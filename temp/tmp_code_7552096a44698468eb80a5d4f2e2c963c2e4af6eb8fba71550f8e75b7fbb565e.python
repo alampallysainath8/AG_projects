@@ -1,0 +1,21 @@
+def find_primes(n):
+    def is_prime(num):
+        if num <= 1:
+            return False
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
+
+    primes = []
+    for num in range(2, n + 1):
+        if is_prime(num):
+            primes.append(num)
+    return primes
+
+# Test the function with different values
+test_cases = [10, 20, 30]
+
+# Store results to print them after execution
+results = [find_primes(n) for n in test_cases]
+results
